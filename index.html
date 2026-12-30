@@ -1048,7 +1048,7 @@ $('dlOne').onclick = async ()=>{
   S.comparing = false;
   try{
     const blob = await renderBlob(it);
-    const mime = outMimeOf(it.file);
+    const mime = blob.type;
     saveBlob(blob, outName(it, mime));
     toast('已开始下载：' + outName(it, mime), 'ok');
   }catch(e){ toast('导出失败', 'err'); }
@@ -1069,7 +1069,7 @@ $('dlAll').onclick = async ()=>{
       btn.textContent = `处理中 ${i+1}/${S.items.length}…`;
       const it = S.items[i];
       const blob = await renderBlob(it);
-      const name = uniqueName(outName(it, outMimeOf(it.file)), used);
+      const name = uniqueName(outName(it, blob.type), used);
       used.add(name);
       entries.push({ name, blob });
     }
